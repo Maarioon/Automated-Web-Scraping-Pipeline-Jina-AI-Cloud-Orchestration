@@ -1,5 +1,7 @@
 # Automated Web Scraping Pipeline with Jina AI & Cloud Orchestration
 
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+
 Daily competitor price extraction: Jina Reader converts pages to Markdown, a parser extracts SKUs and prices, Prefect orchestrates and S3 stores Parquet.
 
 ![Architecture](docs/architecture.svg)
@@ -30,9 +32,18 @@ A retail analytics firm needs daily competitor pricing from JS-rendered pages wi
 
 ## Getting started
 
+Full detail, with Windows and macOS/Linux commands, expected output and troubleshooting, is in the [step-by-step guide](docs/STEP-BY-STEP.md). The short version:
+
+1. Install Git and Python 3.11+ (add Docker Desktop and Terraform if the guide's prerequisites list them).
+2. Clone and enter the repo: `git clone https://github.com/Maarioon/Automated-Web-Scraping-Pipeline-Jina-AI-Cloud-Orchestration.git` then `cd` into it.
+3. Create and activate a virtual environment: `python -m venv .venv` then `.\.venv\Scripts\Activate.ps1` (Windows) or `source .venv/bin/activate` (macOS/Linux).
+4. Install and test:
+
 ```bash
 pip install -r requirements-dev.txt && python -m pytest
 ```
+
+5. Continue with *Build and understand it, step by step* in the guide to run the stack, deploy and adapt it.
 
 ## How to prove it works
 
@@ -40,11 +51,19 @@ pip install -r requirements-dev.txt && python -m pytest
 
 ## Layout
 
-```
-src dirs   scrape
-other       flows
-tests/      unit tests
-```
+Every tracked file and what it is for (the step-by-step guide explains each one in depth):
+
+| Path | What it is |
+|---|---|
+| `.github/workflows/ci.yml` | GitHub Actions pipeline (lint, test, validate on every push and pull request) |
+| `README.md` | Project overview |
+| `conftest.py` | pytest configuration so tests can import the project from the repo root |
+| `docs/architecture.md` | Documentation |
+| `flows/scrape_flow.py` | Prefect flow (requires prefect, duckdb, boto3, requests at runtime). |
+| `requirements-dev.txt` | Python dependencies |
+| `scrape/parse.py` | Extract (sku, price, currency) from Jina-style Markdown. |
+| `scrape/rows.py` | Validation and dedupe of extracted rows. |
+| `tests/test_core.py` | Unit tests (2 test functions) |
 
 ## License
 
